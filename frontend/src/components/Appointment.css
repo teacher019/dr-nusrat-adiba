@@ -1,0 +1,99 @@
+﻿.appointment-section {
+  width: 100%;
+  padding: 85px 0;
+  background: #FFFFFF;
+}
+
+.appointment-heading {
+  max-width: 750px;
+  text-align: center;
+  margin: 0 auto 45px;
+}
+
+.appointment-eyebrow {
+  color: #55AFA5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.appointment-heading h2 {
+  color: #252B2B;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.appointment-heading > p:last-child {
+  color: #6B7775;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.appointment-form-wrapper {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 40px;
+  background: #F5FAF9;
+  border: 1px solid #E3F1EF;
+  border-radius: 14px;
+}
+
+.appointment-form .form-label {
+  color: #252B2B;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.appointment-form .form-control {
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #D8E4E2;
+  border-radius: 7px;
+  color: #252B2B;
+  font-size: 14px;
+}
+
+.appointment-form textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.appointment-form .form-control:focus {
+  border-color: #55AFA5;
+  box-shadow: 0 0 0 0.2rem rgba(85, 175, 165, 0.15);
+}
+
+.appointment-submit-btn {
+  min-width: 180px;
+  padding: 13px 25px;
+  background: #55AFA5;
+  border: 1px solid #55AFA5;
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.appointment-submit-btn:hover {
+  background: #3F968D;
+  border-color: #3F968D;
+  color: #FFFFFF;
+}
+
+@media (max-width: 767.98px) {
+  .appointment-section {
+    padding: 60px 0;
+  }
+
+  .appointment-heading h2 {
+    font-size: 29px;
+  }
+
+  .appointment-form-wrapper {
+    padding: 25px 18px;
+  }
+}

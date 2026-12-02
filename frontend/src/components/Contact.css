@@ -1,0 +1,126 @@
+﻿.contact-section {
+  width: 100%;
+  padding: 85px 0;
+  background: #F5FAF9;
+}
+
+.contact-heading {
+  max-width: 750px;
+  text-align: center;
+  margin: 0 auto 45px;
+}
+
+.contact-eyebrow {
+  color: #55AFA5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.contact-heading h2 {
+  color: #252B2B;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.contact-heading > p:last-child {
+  color: #6B7775;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.contact-info-card,
+.contact-message-card {
+  height: 100%;
+  padding: 35px;
+  background: #FFFFFF;
+  border: 1px solid #E3F1EF;
+  border-radius: 12px;
+}
+
+.contact-info-card h3,
+.contact-message-card h3 {
+  color: #252B2B;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.contact-info-item {
+  padding: 0 0 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #E8EEEE;
+}
+
+.contact-info-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.contact-info-item h4 {
+  color: #3F968D;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.contact-info-item p {
+  color: #6B7775;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.contact-message-card > p {
+  color: #6B7775;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.contact-appointment-btn {
+  padding: 12px 22px;
+  background: #55AFA5;
+  border: 1px solid #55AFA5;
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.contact-appointment-btn:hover {
+  background: #3F968D;
+  border-color: #3F968D;
+  color: #FFFFFF;
+}
+
+.contact-note {
+  margin-top: 35px;
+  padding: 18px;
+  background: #F5FAF9;
+  border-left: 3px solid #55AFA5;
+  border-radius: 5px;
+}
+
+.contact-note p {
+  color: #6B7775;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (max-width: 767.98px) {
+  .contact-section {
+    padding: 60px 0;
+  }
+
+  .contact-heading h2 {
+    font-size: 29px;
+  }
+
+  .contact-info-card,
+  .contact-message-card {
+    padding: 25px 20px;
+  }
+}
