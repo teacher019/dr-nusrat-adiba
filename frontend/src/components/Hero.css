@@ -60,28 +60,15 @@
   padding: 20px;
 }
 
-.hero-image-placeholder {
+.hero-image {
+  display: block;
   width: 100%;
   max-width: 430px;
-  min-height: 390px;
-  background: #E3F1EF;
-  border: 2px dashed #55AFA5;
+  height: 430px;
+  object-fit: cover;
+  object-position: 65% center;
   border-radius: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: #252B2B;
-}
-
-.hero-image-placeholder span {
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.hero-image-placeholder small {
-  color: #6C8581;
-  margin-top: 8px;
+  box-shadow: 0 12px 35px rgba(37, 43, 43, 0.12);
 }
 
 @media (max-width: 991.98px) {
@@ -99,8 +86,8 @@
     margin-right: auto;
   }
 
-  .hero-image-placeholder {
-    min-height: 320px;
+  .hero-image {
+    height: 360px;
   }
 }
 
@@ -117,7 +104,8 @@
     font-size: 15px;
   }
 
-  .hero-image-placeholder {
-    min-height: 260px;
+  .hero-image {
+    height: 320px;
+    border-radius: 14px;
   }
 }

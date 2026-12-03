@@ -1,4 +1,5 @@
 ﻿import './Hero.css'
+import heroDoctorImage from '../assets/hero-doctor-demo.png'
 
 function Hero() {
   return (
@@ -26,10 +27,11 @@ function Hero() {
           </div>
 
           <div className="col-lg-6 hero-image-column">
-            <div className="hero-image-placeholder">
-              <span>Doctor's Photo</span>
-              <small>Image placeholder</small>
-            </div>
+            <img
+              src={heroDoctorImage}
+              alt="Demo image of a dermatologist in a modern clinic"
+              className="hero-image"
+            />
           </div>
         </div>
       </div>
@@ -38,4 +40,3 @@ function Hero() {
 }
 
 export default Hero
-

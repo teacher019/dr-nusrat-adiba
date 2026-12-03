@@ -1,4 +1,5 @@
 ﻿import './About.css'
+import aboutDoctorImage from '../assets/about-doctor-demo.png'
 
 function About() {
   return (
@@ -8,10 +9,14 @@ function About() {
 
           <div className="col-lg-5">
             <div className="about-image-wrapper">
-              <div className="about-image-placeholder">
-                <span>Doctor's Demo Photo</span>
-                <small>Sample image — not the actual doctor</small>
-              </div>
+              <img
+                src={aboutDoctorImage}
+                alt="Demo portrait of a dermatologist, not the actual doctor"
+                className="about-doctor-image"
+              />
+              <small className="about-image-caption">
+                Demo Image — Not the actual doctor
+              </small>
             </div>
           </div>
 
@@ -19,9 +24,7 @@ function About() {
             <div className="about-content">
               <p className="about-eyebrow">ABOUT THE DOCTOR</p>
 
-              <h2>
-                Meet Dr. Nusrat Adiba
-              </h2>
+              <h2>Meet Dr. Nusrat Adiba</h2>
 
               <h3>MBBS</h3>
 
