@@ -1,0 +1,103 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static admin_filters %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'admin/css/dashboard-custom.css' %}">
+{% endblock %}
+
+{% block coltype %}colMS{% endblock %}
+
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+
+{% block nav-breadcrumbs %}{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}
+
+{% block content %}
+<div id="content-main">
+
+    <div class="module">
+        <h2>Dashboard Overview</h2>
+        <p>Clinic Management Summary</p>
+
+       <div id="dashboard-stats" class="dashboard-stats">
+
+            <div class="stat-card">
+                <h3>Doctor Profiles</h3>
+                <p>{{ dashboard_stats.doctor_profiles }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active Services</h3>
+                <p>{{ dashboard_stats.active_services }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Published Articles</h3>
+                <p>{{ dashboard_stats.published_articles }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Appointments</h3>
+                <p>{{ dashboard_stats.total_appointments }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Appointments</h3>
+                <p>{{ dashboard_stats.pending_appointments }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>New Messages</h3>
+                <p>{{ dashboard_stats.new_messages }}</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="app-list">
+        {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+    </div>
+
+</div>
+{% endblock %}
+
+{% block sidebar %}
+<div id="content-related">
+    <div class="module" id="recent-actions-module">
+        <h2>{% translate 'Recent actions' %}</h2>
+        <h3>{% translate 'My actions' %}</h3>
+
+        {% load log %}
+        {% get_admin_log 10 as admin_log for_user user %}
+
+        {% if not admin_log %}
+            <p>{% translate 'None available' %}</p>
+        {% else %}
+            <ul class="actionlist">
+                {% for entry in admin_log %}
+                    <li class="{% if entry.is_addition %}addlink{% endif %}{% if entry.is_change %}changelink{% endif %}{% if entry.is_deletion %}deletelink{% endif %}">
+                        {% if entry.is_deletion or not entry.get_admin_url %}
+                            {{ entry.object_repr|to_object_display_value }}
+                        {% else %}
+                            <a href="{{ entry.get_admin_url }}">
+                                {{ entry.object_repr|to_object_display_value }}
+                            </a>
+                        {% endif %}
+
+                        <br>
+
+                        {% if entry.content_type %}
+                            <span class="mini quiet">
+                                {{ entry.content_type.name|capfirst }}
+                            </span>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
