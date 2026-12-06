@@ -1,4 +1,8 @@
-﻿import Header from './components/Header'
+﻿import { useEffect, useState } from 'react'
+
+import apiClient from './api/apiClient'
+
+import Header from './components/Header'
 import Hero from './components/Hero'
 import Services from './components/Services'
 import About from './components/About'
@@ -11,13 +15,35 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 function App() {
+  const [homepageContent, setHomepageContent] = useState(null)
+
+  useEffect(() => {
+    let isMounted = true
+
+    apiClient
+      .get('homepage/')
+      .then((response) => {
+        if (isMounted) {
+          setHomepageContent(response.data)
+        }
+      })
+      .catch((error) => {
+        console.error('Homepage API Error:', error)
+      })
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
   return (
     <>
       <Header />
+
       <main>
-        <Hero />
+        <Hero content={homepageContent} />
         <Services />
-        <About />
+        <About content={homepageContent} />
         <WhyChooseUs />
         <SkinCareTips />
         <LatestArticles />
@@ -25,6 +51,7 @@ function App() {
         <Appointment />
         <Contact />
       </main>
+
       <Footer />
     </>
   )

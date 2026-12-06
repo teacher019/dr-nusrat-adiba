@@ -1,7 +1,12 @@
 ﻿import './Hero.css'
 import heroDoctorImage from '../assets/hero-doctor-demo.png'
 
-function Hero() {
+function Hero({ content }) {
+  const heading =
+    content?.hero_heading_en || 'Healthy Skin, Confident You.'
+
+  const headingParts = heading.split(/,\s*/, 2)
+
   return (
     <section className="hero-section" id="home">
       <div className="container">
@@ -12,17 +17,19 @@ function Hero() {
             </p>
 
             <h1>
-              Healthy Skin,
-              <span> Confident You.</span>
+              {headingParts[0]}
+              {headingParts[1] && (
+                <span> {headingParts[1]}</span>
+              )}
             </h1>
 
             <p className="hero-description">
-              Welcome to Dr. Nusrat Adiba Dermatology Clinic.
-              Explore skin care information and request an appointment.
+              {content?.hero_subtitle_en ||
+                'Welcome to Dr. Nusrat Adiba Dermatology Clinic. Explore skin care information and request an appointment.'}
             </p>
 
             <a href="#appointment" className="btn hero-appointment-btn">
-              Book an Appointment
+              {content?.hero_button_text_en || 'Book an Appointment'}
             </a>
           </div>
 

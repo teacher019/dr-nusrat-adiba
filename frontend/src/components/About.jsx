@@ -1,7 +1,7 @@
 ﻿import './About.css'
 import aboutDoctorImage from '../assets/about-doctor-demo.png'
 
-function About() {
+function About({ content }) {
   return (
     <section className="about-section" id="about">
       <div className="container">
@@ -24,19 +24,15 @@ function About() {
             <div className="about-content">
               <p className="about-eyebrow">ABOUT THE DOCTOR</p>
 
-              <h2>Meet Dr. Nusrat Adiba</h2>
+              <h2>
+                {content?.about_heading_en || 'Meet Dr. Nusrat Adiba'}
+              </h2>
 
               <h3>MBBS</h3>
 
               <p>
-                Welcome to the dermatology clinic of Dr. Nusrat Adiba.
-                This website is designed to share helpful skin health
-                information and make appointment requests easier.
-              </p>
-
-              <p>
-                Explore the website to learn more about skin care topics,
-                useful health information and appointment requests.
+                {content?.about_description_en ||
+                  'Welcome to the dermatology clinic of Dr. Nusrat Adiba. This website is designed to share helpful skin health information and make appointment requests easier.'}
               </p>
 
               <a href="#appointment" className="btn about-appointment-btn">
