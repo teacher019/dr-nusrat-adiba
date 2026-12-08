@@ -7,7 +7,9 @@ A modern dermatology clinic website built with React and Django REST Framework.
 This project aims to provide an informative and user-friendly website for Dr. Nusrat Adiba's Dermatology Clinic.
 
 Visitors can explore doctor information, dermatology services, skin care tips, educational articles, frequently asked questions, and submit appointment requests or contact messages.
+## Website Preview
 
+![Dr. Nusrat Adiba Dermatology Clinic Homepage](screenshots/homepage.png)
 ## Features
 
 ### Website
