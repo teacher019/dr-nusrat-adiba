@@ -1,4 +1,5 @@
-﻿.site-header {
+﻿
+.site-header {
   background-color: #FFFFFF;
   border-bottom: 1px solid #E8EEEE;
   position: relative;
@@ -8,6 +9,11 @@
 .site-header .navbar {
   padding-top: 16px;
   padding-bottom: 16px;
+}
+
+.site-header .navbar-brand {
+  margin-right: 30px;
+  text-decoration: none;
 }
 
 .brand-name {
@@ -26,14 +32,11 @@
   letter-spacing: 1.2px;
 }
 
-.site-header .navbar-brand {
-  margin-right: 30px;
-}
-
 .site-header .nav-link {
   color: #252B2B;
+  font-size: 0.91rem;
   font-weight: 500;
-  padding: 10px 13px !important;
+  padding: 10px 11px !important;
   transition: color 0.2s ease;
 }
 
@@ -41,13 +44,26 @@
   color: #55AFA5;
 }
 
+/* Login Link */
+.site-header .login-nav-link {
+  color: #3F968D;
+  font-weight: 700;
+}
+
+.site-header .login-nav-link:hover {
+  color: #252B2B;
+}
+
+/* Appointment Button */
 .appointment-nav-btn {
   background-color: #55AFA5;
   color: #FFFFFF;
   border: 1px solid #55AFA5;
   border-radius: 6px;
-  padding: 10px 18px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
   font-weight: 600;
+  text-decoration: none;
   transition: background-color 0.2s ease;
 }
 
@@ -57,6 +73,7 @@
   color: #FFFFFF;
 }
 
+/* Mobile Menu Button */
 .site-header .navbar-toggler {
   border-color: #55AFA5;
 }
@@ -70,11 +87,58 @@
     padding-top: 15px;
   }
 
+  .site-header .navbar-nav {
+    align-items: stretch !important;
+  }
+
   .site-header .nav-link {
     padding: 9px 0 !important;
   }
 
-  .site-header .nav-item.ms-lg-3 {
+  .site-header .nav-item.ms-lg-2 {
     margin-left: 0 !important;
+  }
+
+  .appointment-nav-btn {
+    display: inline-block;
+    text-align: center;
+    margin-top: 8px;
+  }
+}
+
+/* Language Switcher */
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 14px;
+  white-space: nowrap;
+}
+
+.language-switcher button {
+  border: none;
+  background: transparent;
+  color: #626D6B;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 6px 2px;
+  cursor: pointer;
+}
+
+.language-switcher button:hover,
+.language-switcher button.language-active {
+  color: #3F968D;
+  font-weight: 700;
+}
+
+.language-switcher span {
+  color: #AAB8B5;
+}
+
+@media (max-width: 991.98px) {
+  .language-switcher {
+    margin-left: 0;
+    margin-top: 10px;
+    margin-bottom: 8px;
   }
 }

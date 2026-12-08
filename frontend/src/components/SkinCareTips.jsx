@@ -1,57 +1,71 @@
 ﻿import './SkinCareTips.css'
 
-const tips = [
-  {
-    title: 'Daily Skin Care',
-    description: 'Learn about gentle cleansing, moisturizing and building a simple daily skin care routine.',
-    image: 'https://images.pexels.com/photos/3762879/pexels-photo-3762879.jpeg?auto=compress&cs=tinysrgb&w=800',
-    imageAlt: 'Demo image of a woman following a skin care routine',
-  },
-  {
-    title: 'Sun Protection',
-    description: 'Explore general information about sun protection and the importance of sunscreen.',
-    image: 'https://images.pexels.com/photos/5938242/pexels-photo-5938242.jpeg?auto=compress&cs=tinysrgb&w=800',
-    imageAlt: 'Demo image of sunscreen products',
-  },
-  {
-    title: 'Healthy Skin Habits',
-    description: 'Discover everyday habits that can support general skin health and wellbeing.',
-    image: 'https://images.pexels.com/photos/3764011/pexels-photo-3764011.jpeg?auto=compress&cs=tinysrgb&w=800',
-    imageAlt: 'Demo image related to healthy skin habits',
-  },
-]
-
-function SkinCareTips() {
+function SkinCareTips({ tips = [] }) {
   return (
-    <section className="skin-tips-section" id="skin-tips">
+    <section className="skin-tips-section" id="tips">
       <div className="container">
         <div className="skin-tips-heading">
-          <p className="skin-tips-eyebrow">SKIN CARE GUIDE</p>
+          <span className="skin-tips-eyebrow">
+            SKIN CARE GUIDE
+          </span>
+
           <h2>Simple Tips for Healthier Skin</h2>
+
           <p>
-            Explore general educational information about everyday skin care.
+            Explore general educational information and helpful
+            resources about everyday skin care.
           </p>
         </div>
 
         <div className="row g-4">
-          {tips.map((tip) => (
-            <div className="col-md-6 col-lg-4" key={tip.title}>
-              <article className="skin-tip-card">
-                <div className="skin-tip-image">
-                  <img
-                    src={tip.image}
-                    alt={tip.imageAlt}
-                    loading="lazy"
-                  />
-                </div>
+          {tips.length > 0 ? (
+            tips.map((tip) => (
+              <div className="col-sm-6 col-lg-4" key={tip.id}>
+                <article className="skin-tip-card">
+                  <div className="skin-tip-image">
+                    {tip.image ? (
+                      <img
+                        src={tip.image}
+                        alt={tip.title_en || tip.title_bn || 'Skin care tip'}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="skin-tip-placeholder">
+                        <span>SKIN CARE</span>
+                        <strong>Helpful Guide</strong>
+                      </div>
+                    )}
+                  </div>
 
-                <div className="skin-tip-content">
-                  <h3>{tip.title}</h3>
-                  <p>{tip.description}</p>
-                </div>
-              </article>
+                  <div className="skin-tip-content">
+                    <span className="skin-tip-category">
+                      SKIN CARE
+                    </span>
+
+                    <h3>
+                      {tip.title_en || tip.title_bn || 'Skin Care Tip'}
+                    </h3>
+
+                    <p>
+                      {tip.description_en ||
+                        tip.description_bn ||
+                        'More information will be available soon.'}
+                    </p>
+                  </div>
+                </article>
+              </div>
+            ))
+          ) : (
+            <div className="col-12">
+              <div className="skin-tips-empty">
+                <h3>Coming Soon</h3>
+                <p>
+                  Skin care tips and educational resources
+                  will be available here soon.
+                </p>
+              </div>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </section>

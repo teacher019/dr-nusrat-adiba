@@ -192,6 +192,10 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticatedOrReadOnly",
     ],
+
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "10/hour",
+    },
 }
 
 

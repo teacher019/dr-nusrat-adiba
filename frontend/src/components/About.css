@@ -1,33 +1,64 @@
 ﻿.about-section {
   width: 100%;
-  padding: 85px 0;
+  padding: 90px 0;
   background: #F5FAF9;
 }
 
+/* Profile Image */
 .about-image-wrapper {
+  position: relative;
   padding: 15px;
   text-align: center;
+}
+
+.about-image-frame {
+  position: relative;
+  padding: 10px;
+  background: #FFFFFF;
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(37, 43, 43, 0.09);
 }
 
 .about-doctor-image {
   display: block;
   width: 100%;
-  height: 420px;
+  height: 450px;
   object-fit: cover;
   object-position: center top;
-  border-radius: 18px;
-  box-shadow: 0 12px 35px rgba(37, 43, 43, 0.12);
+  border-radius: 16px;
 }
 
 .about-image-caption {
   display: block;
-  margin-top: 10px;
+  margin-top: 12px;
   color: #6C8581;
   font-size: 12px;
 }
 
+.about-image-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 10px 18px;
+  background: #FFFFFF;
+  border: 1px solid #E4EFED;
+  border-radius: 30px;
+  color: #252B2B;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.about-label-dot {
+  width: 8px;
+  height: 8px;
+  background: #55AFA5;
+  border-radius: 50%;
+}
+
+/* About Content */
 .about-content {
-  padding: 20px 15px;
+  padding: 15px 10px;
 }
 
 .about-eyebrow {
@@ -40,33 +71,112 @@
 
 .about-content h2 {
   color: #252B2B;
-  font-size: 38px;
+  font-size: clamp(30px, 4vw, 40px);
   font-weight: 700;
+  line-height: 1.2;
   margin-bottom: 12px;
 }
 
-.about-content h3 {
+.about-professional-title {
   color: #55AFA5;
   font-size: 19px;
   font-weight: 600;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
-.about-content p:not(.about-eyebrow) {
+.about-bio {
   color: #626D6B;
   font-size: 16px;
   line-height: 1.9;
-  margin-bottom: 18px;
+  margin-bottom: 28px;
 }
 
+/* Doctor Details */
+.doctor-details-group {
+  margin-top: 26px;
+}
+
+.doctor-details-group h4 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #252B2B;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.details-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: rgba(85, 175, 165, 0.13);
+  border-radius: 9px;
+  color: #3F968D;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.doctor-details-list {
+  display: grid;
+  gap: 12px;
+}
+
+.doctor-detail-card {
+  padding: 17px 19px;
+  background: #FFFFFF;
+  border: 1px solid #E5EFED;
+  border-left: 4px solid #55AFA5;
+  border-radius: 9px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doctor-detail-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 43, 43, 0.06);
+}
+
+.doctor-detail-card strong {
+  display: block;
+  color: #252B2B;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+
+.doctor-detail-card p {
+  color: #626D6B;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 3px 0;
+}
+
+.doctor-detail-card .detail-year {
+  display: inline-block;
+  margin-top: 5px;
+  color: #3F968D;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.doctor-detail-card .detail-description {
+  margin-top: 8px;
+}
+
+/* Appointment Button */
 .about-appointment-btn {
-  margin-top: 12px;
-  padding: 12px 23px;
+  margin-top: 30px;
+  padding: 13px 24px;
   background: #55AFA5;
   border: 1px solid #55AFA5;
   border-radius: 6px;
   color: #FFFFFF;
   font-weight: 600;
+  transition: background 0.2s ease;
 }
 
 .about-appointment-btn:hover {
@@ -75,21 +185,23 @@
   color: #FFFFFF;
 }
 
+/* Responsive Design */
 @media (max-width: 991.98px) {
   .about-section {
-    padding: 60px 0;
+    padding: 65px 0;
+  }
+
+  .about-image-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
   }
 
   .about-doctor-image {
-    height: 360px;
+    height: 400px;
   }
 
   .about-content {
-    text-align: center;
-  }
-
-  .about-content h2 {
-    font-size: 32px;
+    padding: 15px;
   }
 }
 
@@ -99,15 +211,37 @@
   }
 
   .about-doctor-image {
-    height: 320px;
-    border-radius: 14px;
+    height: 330px;
+    border-radius: 12px;
+  }
+
+  .about-image-frame {
+    padding: 7px;
+    border-radius: 16px;
+  }
+
+  .about-content {
+    padding: 10px 5px;
   }
 
   .about-content h2 {
     font-size: 29px;
   }
 
-  .about-content p:not(.about-eyebrow) {
+  .about-bio {
     font-size: 15px;
+  }
+
+  .doctor-details-group h4 {
+    font-size: 17px;
+  }
+
+  .doctor-detail-card {
+    padding: 14px;
+  }
+
+  .about-appointment-btn {
+    width: 100%;
+    text-align: center;
   }
 }

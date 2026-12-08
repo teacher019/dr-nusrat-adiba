@@ -1,49 +1,62 @@
 ﻿.why-choose-section {
   width: 100%;
-  padding: 85px 0;
-  background: #FFFFFF;
+  padding: 90px 0;
+  background: #F5FAF9;
 }
 
 .why-choose-heading {
-  max-width: 750px;
+  max-width: 720px;
   text-align: center;
-  margin: 0 auto 45px;
+  margin: 0 auto 50px;
 }
 
 .why-choose-eyebrow {
-  color: #55AFA5;
+  display: inline-block;
+  color: #3F968D;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .why-choose-heading h2 {
   color: #252B2B;
-  font-size: 36px;
+  font-size: clamp(30px, 4vw, 40px);
   font-weight: 700;
   line-height: 1.3;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
-.why-choose-heading > p:last-child {
-  color: #6B7775;
+.why-choose-heading > p {
+  color: #626D6B;
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.8;
+  margin-bottom: 0;
 }
 
 .feature-card {
+  position: relative;
   height: 100%;
-  padding: 30px 24px;
-  background: #F5FAF9;
-  border: 1px solid #E3F1EF;
-  border-radius: 12px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  min-height: 245px;
+  padding: 30px 25px;
+  background: #FFFFFF;
+  border: 1px solid #E5EFED;
+  border-radius: 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .feature-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(37, 43, 43, 0.08);
+  transform: translateY(-7px);
+  border-color: #B8DDD8;
+  box-shadow: 0 16px 35px rgba(37, 43, 43, 0.08);
+}
+
+.feature-card-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
 }
 
 .feature-number {
@@ -52,34 +65,74 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   background: #55AFA5;
   color: #FFFFFF;
-  border-radius: 10px;
-  font-size: 16px;
+  border-radius: 12px;
+  font-size: 15px;
   font-weight: 700;
-  margin-bottom: 22px;
+}
+
+.feature-line {
+  width: 45px;
+  height: 2px;
+  background: #D7EBE8;
 }
 
 .feature-card h3 {
   color: #252B2B;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
+  line-height: 1.45;
   margin-bottom: 13px;
 }
 
 .feature-card p {
-  color: #6B7775;
+  color: #626D6B;
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.85;
   margin-bottom: 0;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
   .why-choose-section {
-    padding: 60px 0;
+    padding: 70px 0;
+  }
+
+  .feature-card {
+    min-height: 225px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .why-choose-section {
+    padding: 50px 0;
+  }
+
+  .why-choose-heading {
+    margin-bottom: 32px;
   }
 
   .why-choose-heading h2 {
     font-size: 29px;
+  }
+
+  .why-choose-heading > p {
+    font-size: 15px;
+  }
+
+  .feature-card {
+    min-height: auto;
+    padding: 25px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card {
+    transition: none;
+  }
+
+  .feature-card:hover {
+    transform: none;
   }
 }

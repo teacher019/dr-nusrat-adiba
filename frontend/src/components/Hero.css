@@ -53,6 +53,7 @@
   color: #FFFFFF;
 }
 
+/* Hero Demo Image */
 .hero-image-column {
   display: flex;
   justify-content: center;
@@ -60,10 +61,15 @@
   padding: 20px;
 }
 
+.hero-image-wrapper {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+}
+
 .hero-image {
   display: block;
   width: 100%;
-  max-width: 430px;
   height: 430px;
   object-fit: cover;
   object-position: 65% center;
@@ -71,6 +77,14 @@
   box-shadow: 0 12px 35px rgba(37, 43, 43, 0.12);
 }
 
+.hero-image-caption {
+  display: block;
+  margin-top: 10px;
+  color: #6C8581;
+  font-size: 12px;
+}
+
+/* Tablet and Mobile */
 @media (max-width: 991.98px) {
   .hero-section {
     padding: 55px 0;
